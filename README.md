@@ -10,7 +10,8 @@ A minimal C# console application that creates and runs an AI agent hosted in **A
 | Auth | `DefaultAzureCredential` (passwordless) |
 | Multi-turn chat | Local message history passed across turns |
 | Streaming | `RunStreamingAsync` for real-time output |
-| Deployment mode | `dotnet run -- deploy` leaves the agent in Foundry |
+| Activity protocol | Enabled on the Foundry agent endpoint after creation |
+| Deployment mode | `dotnet run -- deploy` enables Activity and leaves the agent in Foundry |
 
 ## Prerequisites
 
@@ -41,7 +42,7 @@ Alternatively, set environment variables to override `appsettings.json`:
 ```powershell
 $env:Foundry__ProjectEndpoint = "https://..."
 $env:Foundry__ModelDeployment = "gpt-4.1"
-$env:Foundry__AgentName = "AndersAgent"
+$env:Foundry__AgentName = "Aaron"
 ```
 
 ### 2. Authenticate
@@ -71,7 +72,7 @@ dotnet run -- deploy
 Example session:
 
 ```
-Creating agent 'SimpleFoundryAgent' on Azure AI Foundry...
+Creating agent 'Aaron' on Azure AI Foundry...
 Agent created. Starting multi-turn conversation (type 'quit' to exit).
 
 You: Hello, how can you help me?
@@ -135,7 +136,7 @@ export FOUNDRY_MODEL_DEPLOYMENT_NAME="gpt-4.1"
 Optional environment variables:
 
 ```bash
-export FOUNDRY_AGENT_NAME="SimpleFoundryAgent"
+export FOUNDRY_AGENT_NAME="Aaron"
 export FOUNDRY_AGENT_INSTRUCTIONS="You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information."
 ```
 
@@ -150,7 +151,7 @@ The script:
 1. Verifies `az` and `dotnet` are installed.
 2. Ensures you're signed in with `az login`.
 3. Maps the bash environment variables into the app's .NET configuration keys.
-4. Calls `dotnet run -- deploy` to create the agent in Azure AI Foundry and leave it deployed.
+4. Calls `dotnet run -- deploy` to create the agent, enable its Activity protocol endpoint, and leave it deployed.
 
 ## PowerShell Deployment Script
 
@@ -170,7 +171,7 @@ Using explicit parameters:
 ./deploy-foundry-agent.ps1 `
   -FoundryProjectEndpoint "https://<resource>.services.ai.azure.com/api/projects/<project-name>" `
   -FoundryModelDeploymentName "gpt-4.1" `
-  -FoundryAgentName "SimpleFoundryAgent"
+  -FoundryAgentName "Aaron"
 ```
 
 Optional parameters:

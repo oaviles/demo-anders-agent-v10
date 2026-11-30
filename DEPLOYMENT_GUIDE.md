@@ -1,6 +1,6 @@
 # Azure AI Foundry Agent Deployment Guide
 
-This guide shows how to deploy the `SimpleFoundryAgent` to Azure AI Foundry using either:
+This guide shows how to deploy the `Aaron` agent to Azure AI Foundry using either:
 
 1. PowerShell script: `deploy-foundry-agent.ps1`
 2. Bash script: `deploy-foundry-agent.sh`
@@ -39,7 +39,7 @@ deploy-foundry-agent.ps1
 ```powershell
 $env:FOUNDRY_PROJECT_ENDPOINT = "https://<resource>.services.ai.azure.com/api/projects/<project-name>"
 $env:FOUNDRY_MODEL_DEPLOYMENT_NAME = "gpt-4.1"
-$env:FOUNDRY_AGENT_NAME = "SimpleFoundryAgent"
+$env:FOUNDRY_AGENT_NAME = "Aaron"
 $env:FOUNDRY_AGENT_INSTRUCTIONS = "You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information."
 
 ./deploy-foundry-agent.ps1
@@ -51,7 +51,7 @@ $env:FOUNDRY_AGENT_INSTRUCTIONS = "You are an analytical AI agent specialized in
 ./deploy-foundry-agent.ps1 `
   -FoundryProjectEndpoint "https://<resource>.services.ai.azure.com/api/projects/<project-name>" `
   -FoundryModelDeploymentName "gpt-4.1" `
-  -FoundryAgentName "SimpleFoundryAgent" `
+  -FoundryAgentName "Aaron" `
   -FoundryAgentInstructions "You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information."
 ```
 
@@ -68,7 +68,7 @@ deploy-foundry-agent.sh
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project-name>"
 export FOUNDRY_MODEL_DEPLOYMENT_NAME="gpt-4.1"
-export FOUNDRY_AGENT_NAME="SimpleFoundryAgent"
+export FOUNDRY_AGENT_NAME="Aaron"
 export FOUNDRY_AGENT_INSTRUCTIONS="You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information."
 
 ./deploy-foundry-agent.sh
@@ -88,9 +88,11 @@ $env:FOUNDRY_MODEL_DEPLOYMENT_NAME = "gpt-4.1"
 You should see output similar to:
 
 ```text
-Deploying agent 'SimpleFoundryAgent' to Azure AI Foundry...
-Creating agent 'SimpleFoundryAgent' on Azure AI Foundry...
-Agent 'SimpleFoundryAgent' deployed successfully.
+Deploying agent 'Aaron' to Azure AI Foundry...
+Creating agent 'Aaron' on Azure AI Foundry...
+Enabling the Activity protocol endpoint...
+Activity protocol endpoint enabled.
+Agent 'Aaron' deployed with Activity protocol enabled.
 The agent was left in Azure AI Foundry and was not deleted.
 ```
 
@@ -102,7 +104,7 @@ Run:
 dotnet run -- verify
 ```
 
-If verification succeeds, the SDK confirms the agent exists in the configured project.
+Verification creates the configured agent and enables its Activity protocol endpoint. If successful, the SDK confirms the agent exists in the configured project.
 
 ## Troubleshooting
 

@@ -1,4 +1,7 @@
 using System.ComponentModel;
+using System.Net.Http.Headers;
+using System.Text;
+using Azure.Core;
 using Azure.AI.Projects;
 using Azure.AI.Projects.Agents;
 using Azure.Identity;
@@ -11,7 +14,7 @@ namespace MsFoundryAgent;
 
 public static class Program
 {
-    private const string DefaultAgentName = "Andres-Agent";
+    private const string DefaultAgentName = "Aaron";
     private const string DefaultAgentInstructions =
         "You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information.";
 
@@ -46,9 +49,13 @@ public static class Program
             description: null,
             tools: []);
 
+        Console.WriteLine("Enabling the Activity protocol endpoint...");
+        await EnableActivityProtocolAsync(projectEndpoint, agentName, credential);
+        Console.WriteLine("Activity protocol endpoint enabled.");
+
         if (args.Length > 0 && args[0].Equals("deploy", StringComparison.OrdinalIgnoreCase))
         {
-            Console.WriteLine($"Agent '{agent.Name}' deployed successfully.");
+            Console.WriteLine($"Agent '{agent.Name}' deployed with Activity protocol enabled.");
             Console.WriteLine("The agent was left in Azure AI Foundry and was not deleted.");
             return;
         }
@@ -92,5 +99,38 @@ public static class Program
         }
 
         Console.WriteLine("Session ended. Agent was not deleted.");
+    }
+
+    private static async Task EnableActivityProtocolAsync(
+        string projectEndpoint,
+        string agentName,
+        TokenCredential credential)
+    {
+        AccessToken token = await credential.GetTokenAsync(
+            new TokenRequestContext(["https://ai.azure.com/.default"]),
+            CancellationToken.None);
+
+        using var request = new HttpRequestMessage(
+            HttpMethod.Patch,
+            $"{projectEndpoint.TrimEnd('/')}/agents/{Uri.EscapeDataString(agentName)}?api-version=v1")
+        {
+            Content = new StringContent(
+                """{"agent_endpoint":{"protocol_configuration":{"activity":{}}}}""",
+                Encoding.UTF8,
+                "application/merge-patch+json")
+        };
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token.Token);
+
+        using var httpClient = new HttpClient();
+        using HttpResponseMessage response = await httpClient.SendAsync(request);
+        if (!response.IsSuccessStatusCode)
+        {
+            string responseBody = await response.Content.ReadAsStringAsync();
+            throw new HttpRequestException(
+                $"Failed to enable the Activity protocol endpoint for agent '{agentName}'. " +
+                $"Foundry returned {(int)response.StatusCode} ({response.StatusCode}): {responseBody}",
+                null,
+                response.StatusCode);
+        }
     }
 }
