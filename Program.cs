@@ -14,7 +14,7 @@ namespace MsFoundryAgent;
 
 public static class Program
 {
-    private const string DefaultAgentName = "Aaron";
+    private const string DefaultAgentName = "Anders";
     private const string DefaultAgentInstructions =
         "You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information.";
 

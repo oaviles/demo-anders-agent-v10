@@ -42,7 +42,7 @@ Alternatively, set environment variables to override `appsettings.json`:
 ```powershell
 $env:Foundry__ProjectEndpoint = "https://..."
 $env:Foundry__ModelDeployment = "gpt-4.1"
-$env:Foundry__AgentName = "Aaron"
+$env:Foundry__AgentName = "Anders"
 ```
 
 ### 2. Authenticate
@@ -72,7 +72,7 @@ dotnet run -- deploy
 Example session:
 
 ```
-Creating agent 'Aaron' on Azure AI Foundry...
+Creating agent 'Anders' on Azure AI Foundry...
 Agent created. Starting multi-turn conversation (type 'quit' to exit).
 
 You: Hello, how can you help me?
@@ -136,7 +136,7 @@ export FOUNDRY_MODEL_DEPLOYMENT_NAME="gpt-4.1"
 Optional environment variables:
 
 ```bash
-export FOUNDRY_AGENT_NAME="Aaron"
+export FOUNDRY_AGENT_NAME="Anders"
 export FOUNDRY_AGENT_INSTRUCTIONS="You are an analytical AI agent specialized in reading, understanding, and extracting insights from provided information."
 ```
 
@@ -171,7 +171,7 @@ Using explicit parameters:
 ./deploy-foundry-agent.ps1 `
   -FoundryProjectEndpoint "https://<resource>.services.ai.azure.com/api/projects/<project-name>" `
   -FoundryModelDeploymentName "gpt-4.1" `
-  -FoundryAgentName "Aaron"
+  -FoundryAgentName "Anders"
 ```
 
 Optional parameters:
